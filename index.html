@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070c">
+  <title>UA - UNITED ACHIEVERS | MLBB Recruitment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#home">
+      <div class="logo">UA</div>
+      <div><strong>UNITED ACHIEVERS</strong><span>MLBB RECRUITMENT</span></div>
+    </a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#roles">Roles</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#apply" class="nav-btn">Apply</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero wrap">
+      <div class="hero-copy">
+        <div class="pill">⚔ OPEN RECRUITMENT</div>
+        <h1>PLAY AS ONE.<br><span>ACHIEVE AS ONE.</span></h1>
+        <p>Join <b>UA – UNITED ACHIEVERS</b>, an MLBB squad focused on teamwork, improvement, respect, ranked games, scrims, and competitive play.</p>
+        <div class="actions">
+          <a href="#apply" class="btn primary">JOIN UA</a>
+          <a href="#requirements" class="btn ghost">VIEW REQUIREMENTS</a>
+        </div>
+      </div>
+
+      <div class="squad-card">
+        <div class="orbit"></div>
+        <div class="emblem">
+          <small>MLBB SQUAD</small>
+          <strong>UA</strong>
+          <span>UNITED ACHIEVERS</span>
+        </div>
+        <div class="online">● Recruitment Open</div>
+      </div>
+    </section>
+
+    <section class="banner">
+      <span>🔥 RECRUITMENT IS OPEN</span>
+      <strong>LOOKING FOR ACTIVE & RESPECTFUL MLBB PLAYERS</strong>
+      <a href="#apply">APPLY NOW →</a>
+    </section>
+
+    <section id="roles" class="wrap section">
+      <div class="heading">
+        <span>CHOOSE YOUR POSITION</span>
+        <h2>Roles We Recruit</h2>
+      </div>
+      <div class="roles">
+        <article><b>🌲</b><small>CORE</small><h3>Jungler</h3><p>Objectives, rotations and Retribution control.</p></article>
+        <article><b>⚔️</b><small>FIGHTER</small><h3>EXP Lane</h3><p>Lane pressure, sustain and teamfight presence.</p></article>
+        <article><b>✨</b><small>MAGE</small><h3>Mid Lane</h3><p>Fast rotations, map control and damage.</p></article>
+        <article><b>🎯</b><small>MARKSMAN</small><h3>Gold Lane</h3><p>Farming, positioning and late-game damage.</p></article>
+        <article><b>🛡️</b><small>SUPPORT</small><h3>Roamer</h3><p>Vision, initiation, protection and shot-calling.</p></article>
+      </div>
+    </section>
+
+    <section id="requirements" class="requirements-section">
+      <div class="wrap section">
+        <div class="heading left">
+          <span>BEFORE YOU APPLY</span>
+          <h2>Recruitment Requirements</h2>
+        </div>
+        <div class="requirements">
+          <div><strong>01</strong><p>Active MLBB player who is willing to play with squad members.</p></div>
+          <div><strong>02</strong><p>Respectful attitude. Avoid unnecessary toxicity and drama.</p></div>
+          <div><strong>03</strong><p>Know your main role and preferably one secondary role.</p></div>
+          <div><strong>04</strong><p>Willing to communicate during rank games, scrims, and team activities.</p></div>
+          <div><strong>05</strong><p>Willing to learn, improve, and accept constructive feedback.</p></div>
+          <div><strong>06</strong><p>Follow squad rules and represent UA properly.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply" class="wrap section apply-section">
+      <div class="apply-copy">
+        <span>JOIN THE SQUAD</span>
+        <h2>UA Recruitment Application</h2>
+        <p>Your application will be saved to the UA recruitment database. The admin can review it and mark it Pending, Accepted, or Rejected.</p>
+        <div class="info-box">
+          <p><b>Squad:</b> UA – UNITED ACHIEVERS</p>
+          <p><b>Game:</b> Mobile Legends: Bang Bang</p>
+          <p><b>Status:</b> <span class="green">Recruitment Open</span></p>
+        </div>
+      </div>
+
+      <form id="applicationForm" class="form-card">
+        <label>IGN / In-Game Name
+          <input id="ign" required maxlength="40" placeholder="Example: UA • Player">
+        </label>
+
+        <div class="two">
+          <label>MLBB ID
+            <input id="mlbbId" required maxlength="30" placeholder="123456789">
+          </label>
+          <label>Current Rank
+            <select id="rank" required>
+              <option value="">Select rank</option>
+              <option>Epic</option>
+              <option>Legend</option>
+              <option>Mythic</option>
+              <option>Mythical Honor</option>
+              <option>Mythical Glory</option>
+              <option>Mythical Immortal</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="two">
+          <label>Main Role
+            <select id="role" required>
+              <option value="">Select role</option>
+              <option>Jungler</option><option>EXP Lane</option><option>Mid Lane</option><option>Gold Lane</option><option>Roamer</option>
+            </select>
+          </label>
+          <label>Secondary Role
+            <select id="secondRole">
+              <option>None</option>
+              <option>Jungler</option><option>EXP Lane</option><option>Mid Lane</option><option>Gold Lane</option><option>Roamer</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Facebook / Discord Name
+          <input id="contact" required maxlength="80" placeholder="Where can UA contact you?">
+        </label>
+
+        <label>Why do you want to join UA?
+          <textarea id="reason" required maxlength="500" rows="5" placeholder="Tell us about yourself and why you want to join..."></textarea>
+        </label>
+
+        <button id="submitBtn" class="btn primary full" type="submit">SUBMIT APPLICATION</button>
+        <p id="formMessage" class="form-message"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div>UA – UNITED ACHIEVERS</div>
+    <a href="admin.html">Admin Login</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

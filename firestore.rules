@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /applications/{applicationId} {
+
+      // Visitors may submit applications, but only with these fields.
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'ign', 'mlbbId', 'rank', 'role', 'secondRole',
+          'contact', 'reason', 'status', 'createdAt'
+        ])
+        && request.resource.data.ign is string
+        && request.resource.data.ign.size() > 0
+        && request.resource.data.ign.size() <= 40
+        && request.resource.data.mlbbId is string
+        && request.resource.data.mlbbId.size() > 0
+        && request.resource.data.mlbbId.size() <= 30
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() > 0
+        && request.resource.data.contact.size() <= 80
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() > 0
+        && request.resource.data.reason.size() <= 500
+        && request.resource.data.status == 'Pending';
+
+      // Only the UA admin Firebase account may view or manage applications.
+      allow read, update, delete: if
+        request.auth != null
+        && request.auth.uid == "MFCaeNwpMWfCbTJsSHgxWUyaIWx1";
+    }
+  }
+}

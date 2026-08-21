@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UA Admin | Recruitment Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <div class="logo">UA</div>
+      <div><strong>UNITED ACHIEVERS</strong><span>ADMIN DASHBOARD</span></div>
+    </a>
+    <a class="nav-btn" href="index.html">Back to Website</a>
+  </header>
+
+  <main class="wrap admin-main">
+    <section id="loginView" class="login-panel">
+      <span class="admin-label">SECURE ADMIN ACCESS</span>
+      <h1>Recruitment Admin</h1>
+      <p>Sign in using the Firebase admin account you created for UA.</p>
+      <form id="loginForm">
+        <label>Email<input id="email" type="email" required placeholder="admin@example.com"></label>
+        <label>Password<input id="password" type="password" required placeholder="••••••••"></label>
+        <button class="btn primary full" type="submit">SIGN IN</button>
+        <button class="btn ghost full" type="button" id="forgotBtn" style="margin-top:10px">FORGOT PASSWORD</button>
+        <p id="loginMessage" class="form-message"></p>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <div class="dashboard-head">
+        <div>
+          <span class="admin-label">UA RECRUITMENT</span>
+          <h1>Applicant Dashboard</h1>
+        </div>
+        <button id="logoutBtn" class="btn ghost">Log Out</button>
+      </div>
+
+      <div class="stats-grid">
+        <div><small>Total</small><strong id="totalCount">0</strong></div>
+        <div><small>Pending</small><strong id="pendingCount">0</strong></div>
+        <div><small>Accepted</small><strong id="acceptedCount">0</strong></div>
+        <div><small>Rejected</small><strong id="rejectedCount">0</strong></div>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Search IGN, role, rank or contact...">
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option>Pending</option>
+          <option>Accepted</option>
+          <option>Rejected</option>
+        </select>
+      </div>
+
+      <div id="applicationsList" class="applications-list"></div>
+      <p id="emptyState" class="empty hidden">No applications found.</p>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

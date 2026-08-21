@@ -1,0 +1,77 @@
+UA - UNITED ACHIEVERS
+FIREBASE RECRUITMENT DATABASE SETUP
+
+Your website is already coded. Complete these setup steps once:
+
+1) CREATE A FIREBASE PROJECT
+   - Open Firebase Console.
+   - Create a project, for example: ua-united-achievers.
+
+2) REGISTER A WEB APP
+   - Project Overview > Add app > Web.
+   - Register the web app.
+   - Firebase will show a firebaseConfig object.
+
+3) EDIT firebase-config.js
+   - Open firebase-config.js.
+   - Replace every PASTE_YOUR_... value with the values Firebase gives you.
+
+4) ENABLE FIRESTORE
+   - Firebase Console > Build > Firestore Database.
+   - Create database.
+
+5) ENABLE EMAIL/PASSWORD AUTHENTICATION
+   - Firebase Console > Build > Authentication > Sign-in method.
+   - Enable Email/Password.
+   - Go to Authentication > Users > Add user.
+   - Create YOUR admin email/password.
+   - Copy that user's UID.
+
+6) ADD YOUR ADMIN UID
+   - Open firebase-config.js.
+   - Change:
+       export const ADMIN_UID = "PASTE_YOUR_ADMIN_UID";
+     to your real admin UID.
+
+   - Open firestore.rules.
+   - Replace PASTE_YOUR_ADMIN_UID with the SAME UID.
+
+7) PUBLISH FIRESTORE RULES
+   - Firebase Console > Firestore Database > Rules.
+   - Replace the rules with the contents of firestore.rules.
+   - Click Publish.
+
+8) TEST
+   - Open index.html through a web server / GitHub Pages.
+   - Submit a test application.
+   - Open admin.html.
+   - Sign in with your Firebase admin email/password.
+   - You should see the application.
+   - Try Accept / Reject / Pending / Delete.
+
+9) GITHUB PAGES
+   Upload these files to your GitHub repository:
+   - index.html
+   - admin.html
+   - style.css
+   - app.js
+   - admin.js
+   - firebase-config.js
+
+IMPORTANT:
+- firebaseConfig is okay to include in a web app. Security comes from Firestore Rules and Authentication.
+- Never put your Firebase admin password inside any JavaScript file.
+- Do not use "allow read, write: if true" for this project.
+
+
+CONFIGURATION STATUS
+- Firebase Web App configuration: ADDED
+- Admin UID: ADDED (MFCaeNwpMWfCbTJsSHgxWUyaIWx1)
+- Email/Password Authentication: user enabled it in Firebase
+- NEXT REQUIRED STEP: Create Firestore Database and publish firestore.rules
+
+After Firestore is created:
+1. Firebase Console > Firestore Database > Rules
+2. Replace all existing rules with the contents of firestore.rules
+3. Click Publish
+4. Run the website using GitHub Pages or a local web server.

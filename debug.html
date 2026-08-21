@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UA Firebase Test</title>
+<style>
+body{font-family:Arial,sans-serif;background:#070a10;color:#fff;padding:30px}
+main{max-width:760px;margin:auto;background:#101622;padding:28px;border-radius:18px;border:1px solid #283247}
+button{padding:13px 18px;border:0;border-radius:10px;background:#5878ff;color:#fff;font-weight:bold;cursor:pointer}
+pre{white-space:pre-wrap;background:#070b12;padding:18px;border-radius:12px;margin-top:18px;line-height:1.55}
+.ok{color:#66f1aa}.bad{color:#ff7588}
+a{color:#5de5ff}
+</style>
+</head>
+<body>
+<main>
+<h1>UA Firebase Connection Test</h1>
+<p>Run this page through Live Server, then click the button. It will try to create one test application in Firestore.</p>
+<button id="test">TEST FIREBASE CONNECTION</button>
+<pre id="out">Waiting...</pre>
+<p><a href="index.html">Back to recruitment website</a></p>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const out = document.getElementById("out");
+const btn = document.getElementById("test");
+
+btn.onclick = async () => {
+  out.className = "";
+  out.textContent = "1. Initializing Firebase...\n";
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    out.textContent += `✓ Firebase initialized\nProject: ${firebaseConfig.projectId}\n\n`;
+    out.textContent += "2. Writing a test application to Firestore...\n";
+
+    const ref = await addDoc(collection(getFirestore(app), "applications"), {
+      ign: "UA Firebase Test",
+      mlbbId: "TEST-001",
+      rank: "Mythic",
+      role: "Roamer",
+      secondRole: "None",
+      contact: "Firebase connection test",
+      reason: "Automatic test from debug.html",
+      status: "Pending",
+      createdAt: serverTimestamp()
+    });
+
+    out.className = "ok";
+    out.textContent += `✓ SUCCESS!\nDocument ID: ${ref.id}\n\nNow refresh Firebase > Firestore > Data. You should see the "applications" collection.`;
+  } catch (e) {
+    console.error(e);
+    out.className = "bad";
+    out.textContent += `✗ FAILED\n\nCode: ${e.code || "unknown"}\nMessage: ${e.message || e}\n\nSend me a screenshot of this error.`;
+  }
+};
+</script>
+</body>
+</html>
